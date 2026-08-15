@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VÉLÈNE — High Fashion House & Bespoke Tailoring</title>
+<meta name="description" content="Vélène is an independent high fashion house. Architectural silhouettes, pure Italian silk, and bespoke made-to-measure tailoring crafted with silent luxury." />
+<meta name="theme-color" content="#080808" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-dark:#09090b;
+  --bg-light:#f7f6f3;
+  --surface:#ffffff;
+  --surface-alt:#eeedea;
+  --border:#e2e0db;
+  --border-dark:rgba(255,255,255,0.12);
+  --text-main:#121212;
+  --text-muted:#6e6d6a;
+  --text-light:#ffffff;
+  --text-light-muted:rgba(255,255,255,0.6);
+  --gold:#c58348;
+  --gold-glow:rgba(197,131,72,0.25);
+  --radius-sm:0.5rem;
+  --radius-md:1rem;
+  --radius-lg:1.75rem;
+  --radius-xl:2.5rem;
+  --radius-full:9999px;
+  --e-smooth:cubic-bezier(0.16,1,0.3,1);
+  --e-spring:cubic-bezier(0.2,0.8,0.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{background:var(--bg-light);color:var(--text-main);font-family:'Onest',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul{list-style:none}
+img{display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+@media (max-width:1920px){html{font-size:0.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw}}
+
+svg{width:1em;height:1em;display:block;flex:none}
+.shell{max-width:90rem;margin-inline:auto;padding-inline:1.5rem}
+@media (min-width:640px){.shell{padding-inline:2.5rem}}
+
+/* ---------- animations & utility ---------- */
+.line{overflow:hidden}
+.line>span{display:block;transform:translateY(100%);opacity:0;transition:transform 0.9s var(--e-smooth),opacity 0.9s var(--e-smooth)}
+.line.in>span{transform:none;opacity:1}
+.w{display:inline-block;transform:translateY(20px);opacity:0;transition:transform 0.65s var(--e-smooth),opacity 0.65s var(--e-smooth)}
+.w.in{transform:none;opacity:1}
+.rv{opacity:0;transform:translateY(var(--ry,24px)) scale(var(--rs,1));transition:opacity 0.8s var(--e-smooth),transform 0.8s var(--e-smooth)}
+.rv.in{opacity:1;transform:none}
+.hidden{display:none !important}
+
+/* ---------- custom luxury buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.75rem;font-size:0.875rem;font-weight:600;letter-spacing:0.02em;padding:0.9rem 1.75rem;border-radius:var(--radius-full);transition:all 0.35s var(--e-spring);position:relative;overflow:hidden}
+.btn-primary{background:#09090b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,0.12)}
+.btn-primary:hover{background:#1e1e24;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.22)}
+.btn-secondary{background:rgba(255,255,255,0.8);backdrop-filter:blur(10px);color:#111;border:1px solid rgba(0,0,0,0.08);box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.btn-secondary:hover{background:#fff;border-color:rgba(0,0,0,0.18);transform:translateY(-2px)}
+.btn-outline{border:1px solid rgba(17,17,17,0.25);background:transparent;color:#111}
+.btn-outline:hover{background:#09090b;color:#fff;border-color:#09090b;transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,#c58348,#97501f);color:#fff;box-shadow:0 4px 18px var(--gold-glow)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--gold-glow);filter:brightness(1.06)}
+.btn .icon-circle{width:1.85rem;height:1.85rem;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,0.15);font-size:0.85rem;margin-right:-0.5rem;transition:transform 0.35s var(--e-spring)}
+.btn-secondary .icon-circle,.btn-outline .icon-circle{background:#09090b;color:#fff}
+.btn:hover .icon-circle{transform:translateX(3px)}
+
+/* ---------- tags & badges ---------- */
+.tag-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.4rem 0.9rem;border-radius:var(--radius-full);font-size:0.75rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase}
+.tag-badge.glass{background:rgba(255,255,255,0.65);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.4);color:#111}
+.tag-badge.gold{background:rgba(197,131,72,0.12);border:1px solid rgba(197,131,72,0.3);color:#97501f}
+.tag-badge i{width:0.35rem;height:0.35rem;border-radius:50%;background:#c58348}
+
+/* ---------- preloader ---------- */
+#loader{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:#09090b;color:#fff;border-radius:0 0 var(--radius-xl) var(--radius-xl);transform:translateY(0);transition:transform 0.75s var(--e-smooth)}
+#loader.out{transform:translateY(-100%)}
+#loader .center{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+#loader .brand{display:flex;align-items:center;gap:0.75rem;font-size:1.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
+#loader .brand svg{font-size:1.8rem;color:var(--gold)}
+#loader .tag{max-width:28ch;font-size:0.875rem;color:var(--text-light-muted);font-weight:300}
+#loader .prog{width:min(24rem,75vw);display:flex;flex-direction:column;gap:0.75rem}
+#loader .track{height:2px;background:rgba(255,255,255,0.1);border-radius:999px;overflow:hidden}
+#loader .fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e5a46c);transition:width 0.1s linear}
+#loader .meta{display:flex;justify-content:space-between;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:rgba(255,255,255,0.4)}
+#loader .num{color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+#header{position:absolute;top:0;left:0;right:0;z-index:50;opacity:0;transform:translateY(-14px);transition:opacity 0.7s var(--e-smooth),transform 0.7s var(--e-smooth)}
+#header.in{opacity:1;transform:none}
+#header .bar{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.5rem}
+.brandlogo{display:flex;align-items:center;gap:0.6rem;font-size:1.25rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
+.brandlogo svg{font-size:1.4rem;color:var(--gold)}
+#header nav{display:none}
+#header nav ul{display:flex;gap:2.25rem;font-size:0.875rem;font-weight:500;letter-spacing:0.01em}
+#header nav button{display:inline-flex;align-items:center;gap:0.35rem;color:rgba(17,17,17,0.75);transition:color 0.3s,transform 0.3s}
+#header nav button:hover{color:#000;transform:translateY(-2px)}
+#header .right-tools{display:flex;align-items:center;gap:1rem}
+.city-time{display:none;align-items:center;gap:0.75rem;border:1px solid rgba(0,0,0,0.06);background:rgba(255,255,255,0.65);backdrop-filter:blur(8px);border-radius:var(--radius-full);padding:0.45rem 1rem;font-size:0.75rem}
+.city-time .city{font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#000}
+.city-time .time{font-weight:500;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.menu-trigger{border:1px solid rgba(0,0,0,0.08);background:rgba(255,255,255,0.65);backdrop-filter:blur(8px);border-radius:var(--radius-full);padding:0.5rem 1.1rem;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;display:flex;align-items:center;gap:0.5rem;transition:all 0.3s var(--e-spring)}
+.menu-trigger:hover{background:#fff;border-color:rgba(0,0,0,0.2);transform:scale(1.04)}
+@media (min-width:768px){.city-time{display:flex}}
+@media (min-width:1024px){#header nav{display:block}}
+
+/* ---------- hero ---------- */
+#home{position:relative;isolation:isolate;overflow:hidden;border-radius:0 0 var(--radius-xl) var(--radius-xl);background:#1a1a1c;min-height:100lvh;display:flex;flex-direction:column;justify-content:space-between}
+.liquid{position:absolute;inset:0}
+.liquid img,.liquid canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
+.liquid canvas{pointer-events:none}
+.vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to right, rgba(247,246,243,0.7) 0%, transparent 18%, transparent 82%, rgba(247,246,243,0.6) 100%), linear-gradient(to bottom, rgba(255,255,255,0.25) 0%, transparent 20%, rgba(0,0,0,0.3) 100%)}
+.watermark{position:absolute;left:50%;bottom:5rem;transform:translateX(-50%);z-index:1;pointer-events:none;user-select:none;font-weight:800;letter-spacing:0.06em;line-height:1;font-size:12rem;color:rgba(255,255,255,0.18);opacity:0;transition:opacity 1.2s var(--e-smooth)}
+.watermark.in{opacity:0.18}
+
+.herogrid-full{position:relative;z-index:20;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;padding-top:7.5rem;padding-bottom:2rem;padding-inline:1.5rem;width:100%;flex:1;box-sizing:border-box}
+.heroleft{display:flex;flex-direction:column;gap:1.15rem;max-width:22rem}
+.heroh1{font-size:2rem;font-weight:600;line-height:1.06;letter-spacing:-0.03em;color:#0a0a0a}
+.herodesc{font-size:0.85rem;color:rgba(17,17,17,0.8);max-width:21rem;line-height:1.5;font-weight:400}
+.herorating{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:500;color:rgba(17,17,17,0.85)}
+.herorating .stars{display:flex;gap:0.15rem;color:var(--gold)}
+.heroactions{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.25rem}
+
+.heroright{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;margin-top:auto}
+@media (min-width:640px){.heroh1{font-size:2.3rem};.herogrid-full{padding-inline:3rem}}
+@media (min-width:1024px){
+  .herogrid-full{display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding-top:8rem;padding-bottom:2.5rem;padding-inline:4vw}
+  .heroleft{max-width:21rem;width:21rem}
+  .heroright{max-width:19rem;width:19rem;align-items:flex-end;justify-content:center;margin-top:0}
+  .heroright .label{text-align:right}
+  .heroright .press-logos{justify-content:flex-end}
+}
+
+/* hero glass preview card */
+.glass-card{width:100%;max-width:19rem;border-radius:var(--radius-lg);background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.7);box-shadow:0 8px 32px rgba(0,0,0,0.06);padding:0.85rem;display:flex;flex-direction:column;gap:0.6rem}
+.glass-card .card-head{display:flex;align-items:center;justify-content:space-between}
+.glass-card .capsule-name{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold)}
+.glass-card .season{font-size:0.7rem;color:var(--text-muted)}
+.glass-card .card-body{background:rgba(240,238,234,0.8);border-radius:var(--radius-md);padding:0.8rem;display:flex;flex-direction:column;gap:0.2rem}
+.glass-card .card-title{font-size:0.9rem;font-weight:600;color:#111}
+.glass-card .card-sub{font-size:0.72rem;color:var(--text-muted)}
+.glass-card .card-nav{display:flex;align-items:center;justify-content:space-between;padding-top:0.15rem}
+.glass-card .dots{display:flex;gap:0.3rem}
+.glass-card .dots i{width:0.35rem;height:0.35rem;border-radius:50%;background:rgba(0,0,0,0.15);transition:all 0.3s}
+.glass-card .dots i.on{width:1.2rem;border-radius:999px;background:#000}
+.glass-card .ctrls{display:flex;gap:0.35rem}
+.glass-card .cbtn{width:1.75rem;height:1.75rem;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,0.06);color:#111;font-size:0.75rem;transition:all 0.2s}
+.glass-card .cbtn:hover{background:#000;color:#fff}
+.glass-card .cbtn.prev svg{transform:rotate(180deg)}
+
+/* press / featured */
+.press-strip{width:100%;max-width:19rem}
+.press-strip .label{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:rgba(17,17,17,0.55);margin-bottom:0.4rem}
+.press-logos{display:flex;flex-wrap:wrap;gap:0.4rem 0.85rem;font-size:0.75rem;font-weight:600;color:rgba(17,17,17,0.7)}
+
+/* hero bottom status */
+.hero-footer-bar{position:relative;z-index:20;border-top:1px solid rgba(0,0,0,0.08);background:rgba(255,255,255,0.3);backdrop-filter:blur(8px);padding-block:0.85rem}
+.hero-footer-bar .herogrid-full{padding-block:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:rgba(17,17,17,0.7)}
+
+/* ---------- statement / pillars ---------- */
+#pillars{padding-block:6rem;background:var(--bg-light)}
+.pillars-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+.pillar-card{background:var(--surface);border-radius:var(--radius-lg);padding:2.5rem 2rem;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;min-height:16rem;transition:all 0.4s var(--e-spring)}
+.pillar-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.15)}
+.pillar-num{font-size:0.875rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em}
+.pillar-title{font-size:1.6rem;font-weight:600;letter-spacing:-0.02em;margin-top:1.5rem}
+.pillar-desc{font-size:0.9rem;color:var(--text-muted);line-height:1.5;margin-top:0.75rem}
+@media (min-width:768px){.pillars-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.pillars-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- lookbook / collections ---------- */
+#lookbook{padding-block:6rem;background:#ffffff}
+.section-header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;margin-bottom:3.5rem}
+.section-title{font-size:2.6rem;font-weight:600;letter-spacing:-0.03em}
+
+/* filter pills */
+.filter-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;margin-bottom:3rem}
+.filter-tab{padding:0.6rem 1.4rem;border-radius:var(--radius-full);font-size:0.8rem;font-weight:600;letter-spacing:0.02em;border:1px solid var(--border);background:var(--bg-light);color:var(--text-muted);transition:all 0.3s var(--e-spring)}
+.filter-tab.active,.filter-tab:hover{background:#09090b;color:#fff;border-color:#09090b;transform:translateY(-2px)}
+
+/* lookbook grid */
+.lookbook-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+.look-card{border-radius:var(--radius-xl);background:#09090b;color:#fff;overflow:hidden;padding:2.5rem;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:28rem;border:1px solid rgba(255,255,255,0.06);transition:all 0.45s var(--e-spring)}
+.look-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.3)}
+.look-top{display:flex;align-items:center;justify-content:space-between;z-index:2}
+.look-season{font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.5)}
+.look-action{width:3rem;height:3rem;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);display:grid;place-items:center;font-size:1.1rem;transition:all 0.3s var(--e-spring)}
+.look-card:hover .look-action{background:var(--gold);color:#fff;transform:rotate(45deg) scale(1.08)}
+.look-watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:8rem;font-weight:800;color:rgba(255,255,255,0.03);pointer-events:none;user-select:none}
+.look-bottom{position:relative;z-index:2}
+.look-title{font-size:2rem;font-weight:600;letter-spacing:-0.02em}
+.look-desc{font-size:0.9rem;color:rgba(255,255,255,0.65);line-height:1.5;margin-top:0.75rem;max-width:30rem}
+.look-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.look-tags span{padding:0.4rem 0.9rem;border-radius:var(--radius-full);border:1px solid rgba(255,255,255,0.2);font-size:0.75rem;color:#fff}
+@media (min-width:768px){.lookbook-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- atelier bespoke services ---------- */
+#atelier{padding-block:6rem;background:var(--bg-light)}
+.atelier-list{display:flex;flex-direction:column;gap:1rem;margin-top:3rem}
+.atelier-item{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;cursor:pointer;transition:all 0.4s var(--e-spring)}
+.atelier-item:hover{background:#ffffff;border-color:rgba(0,0,0,0.18);transform:translateX(8px);box-shadow:0 12px 30px rgba(0,0,0,0.04)}
+.atelier-left{display:flex;align-items:center;gap:2rem}
+.atelier-idx{font-size:1.1rem;font-weight:700;color:var(--gold)}
+.atelier-info h3{font-size:1.6rem;font-weight:600;letter-spacing:-0.01em}
+.atelier-info p{font-size:0.875rem;color:var(--text-muted);margin-top:0.35rem}
+.atelier-btn{width:2.75rem;height:2.75rem;border-radius:50%;background:#09090b;color:#fff;display:grid;place-items:center;font-size:0.9rem;flex:none;transition:transform 0.3s}
+.atelier-item:hover .atelier-btn{transform:translateX(4px);background:var(--gold)}
+
+/* ---------- stats banner ---------- */
+#craft-stats{padding-block:4rem;background:var(--bg-light)}
+.stats-banner{background:#09090b;border-radius:var(--radius-xl);color:#fff;padding:4.5rem 3rem}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3rem;margin-top:3.5rem}
+.stat-val{font-size:3.8rem;font-weight:700;letter-spacing:-0.03em;color:#fff;font-variant-numeric:tabular-nums}
+.stat-label{font-size:0.9rem;color:rgba(255,255,255,0.6);margin-top:0.5rem}
+@media (min-width:1024px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- footer ---------- */
+footer{background:#09090b;color:#fff;border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding-top:6rem;padding-bottom:3rem;position:relative;overflow:hidden}
+.footer-cta{display:flex;flex-direction:column;gap:2rem;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:4rem}
+.footer-cta h2{font-size:2.8rem;font-weight:600;letter-spacing:-0.02em;max-width:18ch}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:3rem;padding-block:4rem}
+.footer-brand h3{font-size:1.4rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem}
+.footer-brand p{font-size:0.875rem;color:rgba(255,255,255,0.6);max-width:22rem;line-height:1.6}
+.footer-links h4{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:rgba(255,255,255,0.4);margin-bottom:1.2rem}
+.footer-links li{font-size:0.875rem;margin-bottom:0.75rem}
+.footer-links a{color:rgba(255,255,255,0.7);transition:color 0.2s}
+.footer-links a:hover{color:#fff}
+.footer-legal{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1.5rem;border-top:1px solid rgba(255,255,255,0.1);padding-top:2rem;font-size:0.75rem;color:rgba(255,255,255,0.45)}
+@media (min-width:768px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){
+  .footer-cta{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .footer-grid{grid-template-columns:repeat(4,1fr)}
+  .footer-legal{flex-direction:row}
+}
+
+/* ---------- nav overlay ---------- */
+#navmenu{position:fixed;inset:0;z-index:115;display:flex;flex-direction:column;background:#09090b;color:#fff;opacity:0;transition:opacity 0.4s var(--e-smooth)}
+#navmenu.in{opacity:1}
+#navmenu .menu-top{display:flex;align-items:center;justify-content:space-between;padding:2rem}
+#navmenu .menu-mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+#navmenu .menu-list{display:flex;flex-direction:column;gap:0.5rem}
+.menu-link{font-size:3rem;font-weight:600;letter-spacing:-0.02em;color:rgba(255,255,255,0.7);transition:all 0.3s}
+.menu-link:hover{color:#fff;padding-left:1rem}
+#navmenu .menu-bot{border-top:1px solid rgba(255,255,255,0.1);padding:2rem;display:flex;justify-content:space-between;font-size:0.75rem;text-transform:uppercase;color:rgba(255,255,255,0.5)}
+
+/* ---------- modal ---------- */
+#modal{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:rgba(0,0,0,0.65);backdrop-filter:blur(20px);opacity:0;transition:opacity 0.4s var(--e-smooth)}
+#modal.in{opacity:1}
+.modal-box{position:relative;width:100%;max-width:34rem;border-radius:var(--radius-xl);background:#fff;padding:2.5rem;box-shadow:0 25px 60px rgba(0,0,0,0.3);transform:translateY(24px);transition:transform 0.4s var(--e-smooth)}
+#modal.in .modal-box{transform:none}
+.modal-close{position:absolute;right:1.5rem;top:1.5rem;width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:50%;background:var(--surface-alt);color:#111;font-size:0.9rem;transition:background 0.2s}
+.modal-close:hover{background:#deddd9}
+.modal-title{font-size:1.8rem;font-weight:600;letter-spacing:-0.02em;margin-top:0.5rem}
+#fit-form{display:flex;flex-direction:column;gap:1.2rem;margin-top:1.5rem}
+#fit-form label{display:flex;flex-direction:column;gap:0.4rem;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted)}
+#fit-form input,#fit-form select,#fit-form textarea{border:1px solid var(--border);background:var(--bg-light);border-radius:var(--radius-sm);padding:0.85rem 1.1rem;font-size:0.9rem;outline:none;font-family:inherit;color:inherit;transition:border-color 0.2s}
+#fit-form input:focus,#fit-form textarea:focus{border-color:#09090b;background:#fff}
+</style>
+</head>
+<body>
+
+<svg class="sr-only" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 48 48">
+    <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M24 4L4 24L24 44L44 24L24 4ZM24 10.83L10.83 24L24 37.17L37.17 24L24 10.83ZM24 16.5L16.5 24L24 31.5L31.5 24L24 16.5Z"/>
+  </symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-aur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M20 4 4 20"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+</svg>
+
+<div id="loader">
+  <div class="center">
+    <div class="brand"><svg><use href="#i-logo"/></svg><span>VÉLÈNE</span></div>
+    <p class="tag">Form. Fabric. Permanence.</p>
+  </div>
+  <div class="prog">
+    <div class="track"><div class="fill" id="lfill"></div></div>
+    <div class="meta"><span>Preparing Capsule</span><span class="num" id="lnum">000</span></div>
+  </div>
+</div>
+
+<header id="header">
+  <div class="shell bar">
+    <button class="brandlogo" data-goto="#home" aria-label="Vélène, back to top">
+      <svg><use href="#i-logo"/></svg><span>VÉLÈNE</span>
+    </button>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><button data-goto="#home">Capsules</button></li>
+        <li><button data-goto="#pillars">Philosophy</button></li>
+        <li><button data-goto="#lookbook">Lookbook</button></li>
+        <li><button data-goto="#atelier">Bespoke</button></li>
+        <li><button data-goto="#craft-stats">Heritage</button></li>
+      </ul>
+    </nav>
+    <div class="right-tools">
+      <div class="city-time">
+        <span class="city">Milan</span>
+        <span class="time" id="head-time">09:41 AM</span>
+      </div>
+      <button class="menu-trigger" id="openmenu" aria-label="Open Navigation">
+        <svg><use href="#i-menu"/></svg><span>Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO SECTION -->
+  <section id="home">
+    <div class="liquid">
+      <img id="baseimg" alt="Vélène Haute Couture" src="./assets/woman_base.jpg" />
+      <canvas id="lq" aria-hidden="true"></canvas>
+    </div>
+    <div class="vignette"></div>
+    <div class="watermark" id="hwm">VÉLÈNE</div>
+
+    <div class="herogrid-full">
+      <div class="heroleft">
+        <div class="tag-badge glass rv" id="hb" style="--ry:10px">
+          <i></i><span>Autumn / Winter 2026 Collection</span>
+        </div>
+        <h1 class="heroh1" id="hh1">
+          <span class="line"><span>Silent luxury.</span></span>
+          <span class="line"><span>Cut with architectural</span></span>
+          <span class="line"><span>restraint.</span></span>
+        </h1>
+        <p class="herodesc rv" id="hd" style="--ry:12px">
+          Sculptural ready-to-wear and bespoke made-to-measure tailoring crafted from ethical Italian virgin wool and hand-finished mulberry silk.
+        </p>
+        <div class="herorating rv" id="hr" style="--ry:10px">
+          <span class="stars" aria-hidden="true">
+            <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+          </span>
+          <span>12,000+ tailored garments worldwide</span>
+        </div>
+        <div class="heroactions rv" id="hc" style="--ry:10px">
+          <button class="btn btn-primary" data-modal>
+            <span>Reserve Fitting</span>
+            <span class="icon-circle"><svg><use href="#i-aur"/></svg></span>
+          </button>
+          <button class="btn btn-secondary" data-goto="#lookbook">
+            <span>Explore Capsule</span>
+            <span class="icon-circle"><svg><use href="#i-ar"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="heroright">
+        <div class="glass-card rv" id="hcard" style="--ry:16px;--rs:.96">
+          <div class="card-head">
+            <span class="capsule-name">Featured Silhouette</span>
+            <span class="season" id="cseason">Edition 01/03</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title" id="ctitle">The Amber Silk Blazer</div>
+            <div class="card-sub" id="csub">Pure Italian jacquard silk • Hand-finished in Milan</div>
+          </div>
+          <div class="card-nav">
+            <div class="dots" id="cdots"><i class="on"></i><i></i><i></i></div>
+            <div class="ctrls">
+              <button class="cbtn prev" id="cprev" aria-label="Previous Highlight"><svg><use href="#i-ar"/></svg></button>
+              <button class="cbtn next" id="cnext" aria-label="Next Highlight"><svg><use href="#i-ar"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="press-strip rv" id="htr" style="--ry:14px">
+          <div class="label">Featured & Reviewed by</div>
+          <div class="press-logos">
+            <span>VOGUE</span>
+            <span>HARPER'S BAZAAR</span>
+            <span>ELLE</span>
+            <span>L'OFFICIEL</span>
+            <span>GQ STYLE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-footer-bar rv" id="hst">
+      <div class="herogrid-full">
+        <span>Handcrafted in Milan & Paris</span>
+        <span>Ethical Zero-Waste Silk & Wool</span>
+        <span>Interactive Lookbook ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY PILLARS -->
+  <section id="pillars">
+    <div class="shell">
+      <div class="section-header">
+        <div class="tag-badge gold rv" style="--ry:12px"><span>Maison Philosophy</span></div>
+        <h2 class="section-title rv" style="--ry:16px">The Four Pillars of Vélène</h2>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar-card rv" style="--ry:20px">
+          <div class="pillar-num">01 / Silhouette</div>
+          <div>
+            <h3 class="pillar-title">Architectural Precision</h3>
+            <p class="pillar-desc">Structured shoulders, sharp clean contours, and flowing lines that empower the modern posture.</p>
+          </div>
+        </article>
+        <article class="pillar-card rv" style="--ry:20px" data-delay="100">
+          <div class="pillar-num">02 / Origin</div>
+          <div>
+            <h3 class="pillar-title">Pure Noble Fibers</h3>
+            <p class="pillar-desc">Ethically harvested virgin wool, organic Mongolian cashmere, and heavy Mulberry silk from Lake Como.</p>
+          </div>
+        </article>
+        <article class="pillar-card rv" style="--ry:20px" data-delay="200">
+          <div class="pillar-num">03 / Craft</div>
+          <div>
+            <h3 class="pillar-title">Made-to-Measure</h3>
+            <p class="pillar-desc">Each bespoke order is hand-cut and individually adjusted by master tailors with over 30 years of pedigree.</p>
+          </div>
+        </article>
+        <article class="pillar-card rv" style="--ry:20px" data-delay="300">
+          <div class="pillar-num">04 / Permanence</div>
+          <div>
+            <h3 class="pillar-title">Beyond Trends</h3>
+            <p class="pillar-desc">Timeless wardrobe investments designed to endure for decades rather than fleeting fashion seasons.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOOKBOOK SECTION WITH FILTERS -->
+  <section id="lookbook">
+    <div class="shell">
+      <div class="section-header">
+        <div class="tag-badge gold rv" style="--ry:12px"><span>Curated Lookbook</span></div>
+        <h2 class="section-title rv" style="--ry:16px">The Capsule Collection</h2>
+      </div>
+
+      <div class="filter-tabs rv" style="--ry:12px" id="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All Silhouettes</button>
+        <button class="filter-tab" data-filter="outerwear">Outerwear</button>
+        <button class="filter-tab" data-filter="silk">Silk Jacquard</button>
+        <button class="filter-tab" data-filter="tailoring">Bespoke Tailoring</button>
+      </div>
+
+      <div class="lookbook-grid" id="lookgrid"></div>
+    </div>
+  </section>
+
+  <!-- ATELIER BESPOKE SERVICES -->
+  <section id="atelier">
+    <div class="shell">
+      <div class="section-header">
+        <div class="tag-badge gold rv" style="--ry:12px"><span>Atelier Services</span></div>
+        <h2 class="section-title rv" style="--ry:16px">Tailored to Your Measure</h2>
+      </div>
+      <div class="atelier-list" id="atelier-list"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="craft-stats">
+    <div class="shell">
+      <div class="stats-banner rv" style="--ry:30px">
+        <div class="tag-badge gold"><span>Heritage & Precision</span></div>
+        <h2 style="font-size:2.4rem;font-weight:600;letter-spacing:-0.02em;margin-top:1.2rem;max-width:20ch">
+          Quiet luxury engineered down to the single millimeter.
+        </h2>
+        <div class="stats-grid" id="statsgrid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="footer-cta">
+      <h2>
+        <span>Begin your bespoke</span><br>
+        <span>fitting journey with us.</span>
+      </h2>
+      <button class="btn btn-gold" data-modal>
+        <span>Book Private Appointment</span>
+        <span class="icon-circle"><svg><use href="#i-aur"/></svg></span>
+      </button>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3><svg><use href="#i-logo"/></svg><span>VÉLÈNE</span></h3>
+        <p>An independent luxury fashion house dedicated to architectural silhouettes, ethical silk, and bespoke precision.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Capsules</h4>
+        <ul>
+          <li><a href="#lookbook">Autumn / Winter 26</a></li>
+          <li><a href="#lookbook">The Silk Jacquard Edit</a></li>
+          <li><a href="#lookbook">Architectural Coats</a></li>
+          <li><a href="#lookbook">Cashmere Essentials</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Atelier</h4>
+        <ul>
+          <li><a href="#atelier">Made-to-Measure</a></li>
+          <li><a href="#atelier">Wardrobe Curation</a></li>
+          <li><a href="#atelier">Private Showrooms</a></li>
+          <li><a href="#atelier">Garment Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Salons</h4>
+        <ul>
+          <li><a href="#">Milan • Via Montenapoleone</a></li>
+          <li><a href="#">Paris • Rue Saint-Honoré</a></li>
+          <li><a href="#">London • Mayfair</a></li>
+          <li><a href="#">New York • Madison Ave</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>© 2026 VÉLÈNE HAUTE COUTURE. All rights reserved.</span>
+      <span>Milan • Paris • London • New York</span>
+    </div>
+  </div>
+</footer>
+
+<!-- NAV OVERLAY -->
+<div id="navmenu" class="hidden">
+  <div class="shell menu-top">
+    <div class="brandlogo"><svg><use href="#i-logo"/></svg><span>VÉLÈNE</span></div>
+    <button class="menu-trigger" id="closemenu"><svg><use href="#i-x"/></svg><span>Close</span></button>
+  </div>
+  <div class="shell menu-mid">
+    <div class="menu-list">
+      <a href="#home" class="menu-link" data-nav-target="#home">01 / The Capsule</a>
+      <a href="#pillars" class="menu-link" data-nav-target="#pillars">02 / Philosophy</a>
+      <a href="#lookbook" class="menu-link" data-nav-target="#lookbook">03 / Lookbook</a>
+      <a href="#atelier" class="menu-link" data-nav-target="#atelier">04 / Bespoke Atelier</a>
+      <a href="#craft-stats" class="menu-link" data-nav-target="#craft-stats">05 / Heritage</a>
+    </div>
+  </div>
+  <div class="shell menu-bot">
+    <span>Private Appointments Available</span>
+    <button data-modal style="color:var(--gold);font-weight:600">Book Fitting →</button>
+  </div>
+</div>
+
+<!-- MODAL DIALOG -->
+<div id="modal" class="hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="modalclose"><svg><use href="#i-x"/></svg></button>
+    <div class="tag-badge gold"><span>Private Fitting Request</span></div>
+    <h2 class="modal-title">Schedule a Personal Atelier Fitting</h2>
+    <form id="fit-form">
+      <label>Full Name<input type="text" required placeholder="Lady Elena Rostova" /></label>
+      <label>Email Address<input type="email" required placeholder="elena@vance.com" /></label>
+      <label>Preferred Atelier Salon
+        <select>
+          <option>Milan — Via Montenapoleone</option>
+          <option>Paris — Rue Saint-Honoré</option>
+          <option>London — Mayfair</option>
+          <option>New York — Madison Avenue</option>
+          <option>Virtual Private Consultation</option>
+        </select>
+      </label>
+      <label>Garment or Capsule Inquired<textarea rows="3" placeholder="Amber silk blazer, bespoke winter coat, exact measurements..."></textarea></label>
+      <button class="btn btn-gold" type="submit" style="width:100%;margin-top:0.5rem">
+        <span>Confirm Fitting Request</span>
+        <span class="icon-circle"><svg><use href="#i-aur"/></svg></span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs"
+  }
+}
+</script>
+<script type="module">
+import Lenis from 'lenis';
+
+window.scrollTo(0, 0);
+
+const lenis = new Lenis({ smoothWheel: true });
+function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- clock ---------- */
+function updateClock(){
+  const d = new Date();
+  let h = d.getHours();
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  const timeStr = `${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`;
+  const el = $('#head-time');
+  if(el) el.textContent = timeStr;
+}
+updateClock(); setInterval(updateClock, 1000);
+
+/* ---------- lookbook data & filtering ---------- */
+const LOOKS = [
+  { cat:'silk', season:'Capsule 2026', title:'The Amber Silk Blazer', desc:'Warm bronze jacquard silk tailored with sculptural peak lapels and horn buttons.', tags:['Mulberry Silk','Made in Milan','Limited Run'] },
+  { cat:'outerwear', season:'Winter 2025', title:'The Structured Wool Coat', desc:'Architectural double-breasted coat in 900gsm virgin Italian wool with clean drop shoulders.', tags:['Virgin Wool','Water-Resistant','Bespoke Cut'] },
+  { cat:'tailoring', season:'Capsule 2025', title:'Fluid High-Rise Trousers', desc:'Relaxed tailored trousers in breathable tropical wool with sharp hand-pressed creases.', tags:['Tropical Wool','High-Rise','Hand-Finished'] },
+  { cat:'outerwear', season:'Capsule 2025', title:'Cashmere Minimalist Knit', desc:'Seamless Mongolian cashmere turtleneck engineered for quiet, sophisticated layering.', tags:['100% Cashmere','Zero-Waste','Seamless'] }
+];
+
+function renderLooks(filter = 'all'){
+  const grid = $('#lookgrid');
+  if(!grid) return;
+  const filtered = filter === 'all' ? LOOKS : LOOKS.filter(l => l.cat === filter);
+  grid.innerHTML = filtered.map((l, i) => `
+    <article class="look-card rv in" style="--ry:24px" data-delay="${i * 60}">
+      <div class="look-top">
+        <span class="look-season">${l.season}</span>
+        <span class="look-action"><svg><use href="#i-aur"/></svg></span>
+      </div>
+      <div class="look-watermark">VÉLÈNE</div>
+      <div class="look-bottom">
+        <h3 class="look-title">${l.title}</h3>
+        <p class="look-desc">${l.desc}</p>
+        <div class="look-tags">${l.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      </div>
+    </article>
+  `).join('');
+}
+renderLooks();
+
+$$('.filter-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('.filter-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderLooks(tab.dataset.filter);
+  });
+});
+
+/* ---------- atelier services data ---------- */
+const ATELIER_ITEMS = [
+  ['01','Bespoke Master Tailoring','Individual drafting of bespoke patterns and up to three private fitting stages.'],
+  ['02','Private Wardrobe Architecture','Complete season wardrobe direction tailored to your lifestyle and travel.'],
+  ['03','Limited Capsule Allocations','VIP access to numbered runway editions before global releases.'],
+  ['04','Flagship Private Fitting Salons','Exclusive private appointments in Milan, Paris, London, and New York.']
+];
+const atelierList = $('#atelier-list');
+if(atelierList){
+  atelierList.innerHTML = ATELIER_ITEMS.map(([n, t, d], i) => `
+    <div class="atelier-item rv" style="--ry:20px" data-delay="${i * 70}">
+      <div class="atelier-left">
+        <span class="atelier-idx">${n}</span>
+        <div class="atelier-info">
+          <h3>${t}</h3>
+          <p>${d}</p>
+        </div>
+      </div>
+      <span class="atelier-btn"><svg><use href="#i-ar"/></svg></span>
+    </div>
+  `).join('');
+}
+
+/* ---------- stats data ---------- */
+const STATS = [
+  { n:12,  s:'k+', l:'Garments tailored to order' },
+  { n:99,  s:'.8%', l:'Perfect silhouette accuracy' },
+  { n:100, s:'%',  l:'Ethical Italian & French fabrics' },
+  { n:18,  s:'+', l:'Private salons worldwide' }
+];
+const statsGrid = $('#statsgrid');
+if(statsGrid){
+  statsGrid.innerHTML = STATS.map((s, i) => `
+    <div class="rv" style="--ry:16px" data-delay="${i * 80}">
+      <div class="stat-val">${s.n}${s.s}</div>
+      <div class="stat-label">${s.l}</div>
+    </div>
+  `).join('');
+}
+
+/* ---------- reveal helpers ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    io.unobserve(el);
+    const d = +(el.dataset.delay || 0);
+    setTimeout(() => el.classList.add('in'), d);
+  });
+}, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+
+function observe(el){ if(el) io.observe(el); }
+$$('.rv').forEach(el => { if(!el.closest('#home')) observe(el); });
+
+/* ---------- hero micro-carousel ---------- */
+const SLIDES = [
+  { season:'Edition 01/03', title:'The Amber Silk Blazer', sub:'Pure Italian jacquard silk • Hand-finished in Milan' },
+  { season:'Edition 02/03', title:'The Structured Wool Coat', sub:'900gsm virgin wool • Architectural drop shoulders' },
+  { season:'Edition 03/03', title:'Mongolian Cashmere Turtleneck', sub:'100% fine organic cashmere • Zero-waste knit' }
+];
+let curSlide = 0;
+function updateSlide(idx){
+  curSlide = (idx + SLIDES.length) % SLIDES.length;
+  const s = SLIDES[curSlide];
+  $('#cseason').textContent = s.season;
+  $('#ctitle').textContent = s.title;
+  $('#csub').textContent = s.sub;
+  $$('#cdots i').forEach((d, i) => d.classList.toggle('on', i === curSlide));
+}
+$('#cnext')?.addEventListener('click', () => updateSlide(curSlide + 1));
+$('#cprev')?.addEventListener('click', () => updateSlide(curSlide - 1));
+
+/* ---------- liquid cursor reveal canvas ---------- */
+const beforeSrc = './assets/woman_base.jpg';
+const afterSrc  = './assets/woman_reveal.jpg';
+
+const baseImg = $('#baseimg');
+if(baseImg) baseImg.src = beforeSrc;
+
+const canvas = $('#lq');
+if(canvas){
+  const ctx = canvas.getContext('2d');
+  const brushRadius = 240;
+  const decay = 0.012;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const fadeFrames = 150;
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
+  const radius = brushRadius * dpr;
+  const diameter = Math.ceil(radius * 2);
+
+  const cover = document.createElement('canvas');
+  const cctx = cover.getContext('2d');
+  cctx.imageSmoothingEnabled = true;
+  cctx.imageSmoothingQuality = 'high';
+  const brush = document.createElement('canvas');
+  brush.width = brush.height = diameter;
+  const bctx = brush.getContext('2d');
+
+  const img = new Image();
+  let loaded = false;
+  img.onload = () => { loaded = true; paintCover(); };
+  img.src = afterSrc;
+
+  let cw = 0, ch = 0;
+  const objPosX = 0.5;
+  const objPosY = 0.5;
+
+  function paintCover(){
+    if(!loaded || !cw || !ch) return;
+    cover.width = cw; cover.height = ch;
+    const ir = img.width / img.height, cr = cw / ch;
+    let dw, dh, dx = 0, dy = 0;
+    if(ir > cr){
+      dh = ch; dw = dh * ir;
+      dx = (cw - dw) * objPosX;
+      dy = 0;
+    } else {
+      dw = cw; dh = dw / ir;
+      dx = 0;
+      dy = (ch - dh) * objPosY;
+    }
+    cctx.clearRect(0, 0, cw, ch);
+    cctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  new ResizeObserver(entries => {
+    for(const e of entries){
+      const { width, height } = e.contentRect;
+      if(!width || !height) continue;
+      cw = Math.round(width * dpr); ch = Math.round(height * dpr);
+      canvas.width = cw; canvas.height = ch;
+      paintCover();
+    }
+  }).observe(canvas.parentElement);
+
+  const points = [];
+  let last = null, idle = 0;
+
+  addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    if(!r.width) return;
+    const x = (e.clientX - r.left) * dpr;
+    const y = (e.clientY - r.top) * dpr;
+    if(x < -radius || y < -radius || x > cw + radius || y > ch + radius){ last = null; return; }
+    if(last){
+      const dx = x - last.x, dy = y - last.y;
+      const dist = Math.hypot(dx, dy);
+      const step = Math.max(radius * 0.25, 1);
+      const n = Math.min(Math.ceil(dist / step), 60);
+      for(let i = 1; i <= n; i++) points.push({ x: last.x + dx * (i / n), y: last.y + dy * (i / n) });
+    }else{
+      points.push({ x, y });
+    }
+    last = { x, y };
+  }, { passive:true });
+
+  function stamp(x, y){
+    const c = diameter / 2;
+    bctx.clearRect(0, 0, diameter, diameter);
+    bctx.globalCompositeOperation = 'source-over';
+    const g = bctx.createRadialGradient(c, c, 0, c, c, radius);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.5, 'rgba(255,255,255,0.92)');
+    g.addColorStop(0.8, 'rgba(255,255,255,0.5)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    bctx.fillStyle = g;
+    bctx.fillRect(0, 0, diameter, diameter);
+    bctx.globalCompositeOperation = 'source-in';
+    bctx.drawImage(cover, x - c, y - c, diameter, diameter, 0, 0, diameter, diameter);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(brush, x - c, y - c);
+  }
+
+  function loop(){
+    requestAnimationFrame(loop);
+    if(!cw || !ch) return;
+    const drawing = points.length > 0;
+    if(drawing) idle = 0; else idle++;
+    if(idle > fadeFrames) return;
+    const fade = drawing ? decay : Math.min(decay + idle * 0.0035, 0.45);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = `rgba(0,0,0,${fade})`;
+    ctx.fillRect(0, 0, cw, ch);
+    if(drawing){
+      for(const p of points) stamp(p.x, p.y);
+      points.length = 0;
+    }
+    if(idle === fadeFrames) ctx.clearRect(0, 0, cw, ch);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- navigation & smooth scrolling ---------- */
+function smoothTo(targetSel){
+  const el = $(targetSel);
+  if(!el) return;
+  lenis.scrollTo(el, { offset: -20, duration: 1.2 });
+}
+$$('[data-goto]').forEach(btn => {
+  btn.addEventListener('click', () => smoothTo(btn.dataset.goto));
+});
+
+/* ---------- mobile navigation overlay ---------- */
+const menu = $('#navmenu');
+$('#openmenu')?.addEventListener('click', () => {
+  menu.classList.remove('hidden');
+  lenis.stop();
+  requestAnimationFrame(() => menu.classList.add('in'));
+});
+$('#closemenu')?.addEventListener('click', () => {
+  menu.classList.remove('in');
+  lenis.start();
+  setTimeout(() => menu.classList.add('hidden'), 400);
+});
+$$('[data-nav-target]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    menu.classList.remove('in');
+    lenis.start();
+    setTimeout(() => {
+      menu.classList.add('hidden');
+      smoothTo(a.dataset.navTarget);
+    }, 400);
+  });
+});
+
+/* ---------- modal dialog ---------- */
+const modal = $('#modal');
+function openModal(){
+  modal.classList.remove('hidden');
+  lenis.stop();
+  requestAnimationFrame(() => modal.classList.add('in'));
+}
+function closeModal(){
+  modal.classList.remove('in');
+  lenis.start();
+  setTimeout(() => modal.classList.add('hidden'), 400);
+}
+$$('[data-modal]').forEach(b => b.addEventListener('click', openModal));
+$('#modalclose')?.addEventListener('click', closeModal);
+modal?.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+$('#fit-form')?.addEventListener('submit', e => {
+  e.preventDefault();
+  alert('Thank you. Our private atelier concierge will reach out within 24 hours to schedule your fitting.');
+  closeModal();
+});
+
+/* ---------- loader transition ---------- */
+const loader = $('#loader');
+const fill = $('#lfill'), lnum = $('#lnum');
+const t0 = performance.now();
+const FILL_MS = 1200;
+
+(function count(){
+  const t = Math.min((performance.now() - t0) / FILL_MS, 1);
+  const eased = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const v = Math.round(eased * 100);
+  if(lnum) lnum.textContent = String(v).padStart(3, '0');
+  if(fill) fill.style.width = v + '%';
+  if(t < 1) requestAnimationFrame(count);
+  else {
+    if(loader) loader.classList.add('out');
+    setTimeout(() => {
+      loader?.remove();
+      $('#header')?.classList.add('in');
+      $('#hb')?.classList.add('in');
+      $$('#hh1 .line').forEach(l => l.classList.add('in'));
+      $('#hd')?.classList.add('in');
+      $('#hwm')?.classList.add('in');
+      $('#hcard')?.classList.add('in');
+      $('#htr')?.classList.add('in');
+      $('#hr')?.classList.add('in');
+      $('#hc')?.classList.add('in');
+      $('#hst')?.classList.add('in');
+    }, 600);
+  }
+})();
+</script>
+</body>
+</html>

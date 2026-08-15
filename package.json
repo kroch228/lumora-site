@@ -1,0 +1,13 @@
+{
+  "name": "lumora-site",
+  "version": "1.0.0",
+  "description": "Lumora — Independent Design & Engineering Studio",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve . -l 3000"
+  },
+  "keywords": ["landing-page", "design-studio", "lenis", "canvas-reveal"],
+  "author": "",
+  "license": "MIT"
+}
