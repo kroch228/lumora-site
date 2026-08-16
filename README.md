@@ -2,7 +2,7 @@
 
 Independent Design & Engineering Studio.
 
-**Live site:** https://kroch228.github.io/lumora-site/
+**Live site:** https://AlexandrCherezau.github.io/lumora-site/
 
 ## Local preview
 
